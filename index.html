@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBus Support</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #111827;
+      color: #fff;
+    }
+
+    header {
+      background: #1f2937;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      color: #f87171;
+      font-size: 20px;
+      margin: 0;
+    }
+
+    nav a {
+      color: #fff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    .contact-info {
+      background: #1f2937;
+      padding: 25px;
+      border-radius: 12px;
+      width: 300px;
+    }
+
+    .contact-info h3 {
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .emergency {
+      background: #7f1d1d;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 14px;
+    }
+
+    .emergency a {
+      display: inline-block;
+      margin-top: 10px;
+      background: #ef4444;
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .contact-form {
+      background: #1f2937;
+      padding: 25px;
+      border-radius: 12px;
+      flex: 1;
+      max-width: 500px;
+    }
+
+    .contact-form h3 {
+      margin-bottom: 20px;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: none;
+      border-radius: 6px;
+      background: #374151;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .contact-form textarea {
+      height: 120px;
+      resize: none;
+    }
+
+    .contact-form button {
+      width: 100%;
+      padding: 12px;
+      background: #3b82f6;
+      border: none;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .contact-form button:hover {
+      background: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SmartBus</h1>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Book Ticket</a>
+      <a href="#">Track Bus</a>
+      <a href="#">My Tickets</a>
+      <a href="#">Support</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Left side -->
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p><b>Phone Support:</b><br>+1 (555) 123-4567<br>24/7 Emergency Support</p>
+      <p><b>Email Support:</b><br>support@smartbus.com<br>Response within 24 hours</p>
+      <p><b>Live Chat:</b><br>Available on website<br>Mon-Fri: 9 AM - 6 PM</p>
+      <p><b>Office Hours:</b><br>Mon-Fri: 9 AM - 6 PM<br>Sat-Sun: 10 AM - 4 PM</p>
+      <div class="emergency">
+        <p><b>Emergency Support</b><br>For urgent assistance while traveling</p>
+        <a href="#">Call Emergency +91 (555) 911-HELP</a>
+      </div>
+    </div>
+
+    <!-- Right side -->
+    <div class="contact-form">
+      <h3>Send us a Message</h3>
+      <form id="supportForm">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <select name="subject" required>
+          <option value="">Select a subject</option>
+          <option>Booking Issues</option>
+          <option>Refund</option>
+          <option>Technical Support</option>
+          <option>Other</option>
+        </select>
+        <textarea name="message" placeholder="Please describe your issue or question in detail..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Connect frontend to backend -->
+  <script>
+    const form = document.getElementById("supportForm");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = {
+        name: form.name.value,
+        email: form.email.value,
+        subject: form.subject.value,
+        message: form.message.value,
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/submit-support", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        });
+
+        const data = await res.json();
+        alert(data.message);
+        form.reset();
+      } catch (err) {
+        alert("❌ Error connecting to server!");
+        console.error(err);
+      }
+    });
+  </script>
+</body>
+</html>
